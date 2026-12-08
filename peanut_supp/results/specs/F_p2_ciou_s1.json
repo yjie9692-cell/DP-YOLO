@@ -1,0 +1,19 @@
+{
+  "run_id": "F_p2_ciou_s1",
+  "arm": "F_p2_ciou",
+  "group": "factorial",
+  "model": "ablation_configs/yolov12m_p2.yaml",
+  "data": "/root/yolov12/data_Mixed.yaml",
+  "data_key": "mixed",
+  "loss": "ciou",
+  "assigner": "ciou",
+  "seed": 1,
+  "epochs": 300,
+  "device": "0",
+  "why": "P2 branch alone, without the custom term",
+  "eval_protocols": [
+    "M_test",
+    "S_test",
+    "Mixed_test"
+  ]
+}

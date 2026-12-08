@@ -1,0 +1,64 @@
+{
+  "run_id": "F_p2_ciou_s0",
+  "spec": {
+    "run_id": "F_p2_ciou_s0",
+    "arm": "F_p2_ciou",
+    "group": "factorial",
+    "model": "ablation_configs/yolov12m_p2.yaml",
+    "data": "/root/yolov12/data_Mixed.yaml",
+    "data_key": "mixed",
+    "loss": "ciou",
+    "assigner": "ciou",
+    "seed": 0,
+    "epochs": 300,
+    "device": "0",
+    "why": "P2 branch alone, without the custom term",
+    "eval_protocols": [
+      "M_test",
+      "S_test",
+      "Mixed_test"
+    ]
+  },
+  "status": "error",
+  "git_commit": "03bfd88748e5ac6e203a72aca043e1378a414dbb",
+  "ultralytics": "8.3.63",
+  "torch": "2.2.2+cu121",
+  "env": {
+    "DP_IOU_MODE": "ciou",
+    "DP_ASSIGNER_IOU": "ciou"
+  },
+  "started": "2026-12-02 13:56:35",
+  "protocol": {
+    "optimizer": "auto",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "momentum": 0.937,
+    "weight_decay": 0.0005,
+    "cos_lr": false,
+    "epochs": 300,
+    "batch": 16,
+    "imgsz": 640,
+    "patience": 50,
+    "pretrained": false
+  },
+  "model_params": 13482704,
+  "model_stride": [
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "model_gflops": 45.0,
+  "best_weights": "/root/peanut_supp/runs/F_p2_ciou_s0/weights/best.pt",
+  "epochs_completed": 300,
+  "train_seconds": 59888.2,
+  "train_box_loss_min": 0.49412,
+  "train_box_loss_final": 0.49412,
+  "train_box_loss_negative_epochs": 0,
+  "train_box_loss_pathology": false,
+  "val_mAP50_best_epoch": 0.81806,
+  "error": "IndexError: index 3 is out of bounds for axis 0 with size 3",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/peanut_supp/run_one.py\", line 138, in main\n    ev = dpeval.evaluate(best, protocols=SPEC.get(\"eval_protocols\", [\"M_test\", \"S_test\", \"Mixed_test\"]),\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/peanut_supp/dpeval.py\", line 74, in evaluate\n    return full\n                \n  File \"/root/peanut_supp/dpeval.py\", line 74, in <dictcomp>\n    return full\n                \nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+  "finished": "2026-12-03 06:35:01",
+  "wall_seconds": 59905.4
+}

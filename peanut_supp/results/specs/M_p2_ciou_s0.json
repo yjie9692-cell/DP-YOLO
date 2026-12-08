@@ -1,0 +1,19 @@
+{
+  "run_id": "M_p2_ciou_s0",
+  "arm": "M_p2_ciou",
+  "group": "monly",
+  "model": "ablation_configs/yolov12m_p2.yaml",
+  "data": "/root/yolov12/data_M.yaml",
+  "data_key": "M",
+  "loss": "ciou",
+  "assigner": "ciou",
+  "seed": 0,
+  "epochs": 300,
+  "device": "0",
+  "why": "M-only, P2 + CIoU (param-matched)",
+  "eval_protocols": [
+    "M_test",
+    "S_test",
+    "Mixed_test"
+  ]
+}

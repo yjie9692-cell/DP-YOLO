@@ -1,0 +1,142 @@
+{
+  "n_source_images": 700,
+  "tile_px": 1024,
+  "label_rule": "box written to a tile if it intersects the window; clipped to the window; background tiles retained",
+  "rows": [
+    {
+      "stride": 1024,
+      "nominal_overlap_px": 0,
+      "nominal_overlap_pct": 0.0,
+      "inner_overlap_px": [
+        0,
+        0
+      ],
+      "edge_overlap_px": [
+        512,
+        640
+      ],
+      "edge_overlap_pct": [
+        50.0,
+        62.5
+      ],
+      "grid_shapes": {
+        "5x4": 541,
+        "4x5": 159
+      },
+      "tiles_per_image": 20.0,
+      "total_tiles": 14000,
+      "lesions": 6240,
+      "label_instances": 11476,
+      "duplication_factor": 1.839,
+      "lesions_in_ge2_tiles_pct": 54.54,
+      "lesions_intact_somewhere_pct": 69.79,
+      "lesions_clipped_everywhere_pct": 30.21
+    },
+    {
+      "stride": 922,
+      "nominal_overlap_px": 102,
+      "nominal_overlap_pct": 10.0,
+      "inner_overlap_px": [
+        102,
+        102
+      ],
+      "edge_overlap_px": [
+        206,
+        436
+      ],
+      "edge_overlap_pct": [
+        20.1,
+        42.6
+      ],
+      "grid_shapes": {
+        "5x4": 541,
+        "4x5": 159
+      },
+      "tiles_per_image": 20.0,
+      "total_tiles": 14000,
+      "lesions": 6240,
+      "label_instances": 12105,
+      "duplication_factor": 1.94,
+      "lesions_in_ge2_tiles_pct": 58.77,
+      "lesions_intact_somewhere_pct": 81.47,
+      "lesions_clipped_everywhere_pct": 18.53
+    },
+    {
+      "stride": 819,
+      "nominal_overlap_px": 205,
+      "nominal_overlap_pct": 20.0,
+      "inner_overlap_px": [
+        205,
+        205
+      ],
+      "edge_overlap_px": [
+        716,
+        230
+      ],
+      "edge_overlap_pct": [
+        69.9,
+        22.5
+      ],
+      "grid_shapes": {
+        "6x4": 541,
+        "4x6": 159
+      },
+      "tiles_per_image": 24.0,
+      "total_tiles": 16800,
+      "lesions": 6240,
+      "label_instances": 14675,
+      "duplication_factor": 2.352,
+      "lesions_in_ge2_tiles_pct": 73.48,
+      "lesions_intact_somewhere_pct": 88.65,
+      "lesions_clipped_everywhere_pct": 11.35
+    },
+    {
+      "stride": 717,
+      "nominal_overlap_px": 307,
+      "nominal_overlap_pct": 30.0,
+      "inner_overlap_px": [
+        307,
+        307
+      ],
+      "edge_overlap_px": [
+        308,
+        743
+      ],
+      "edge_overlap_pct": [
+        30.1,
+        72.6
+      ],
+      "grid_shapes": {
+        "6x5": 541,
+        "5x6": 159
+      },
+      "tiles_per_image": 30.0,
+      "total_tiles": 21000,
+      "lesions": 6240,
+      "label_instances": 19386,
+      "duplication_factor": 3.107,
+      "lesions_in_ge2_tiles_pct": 88.94,
+      "lesions_intact_somewhere_pct": 93.59,
+      "lesions_clipped_everywhere_pct": 6.41
+    }
+  ],
+  "shipped_dataset": {
+    "train": {
+      "tiles": 13440,
+      "label_instances": 11835
+    },
+    "val": {
+      "tiles": 1584,
+      "label_instances": 1384
+    },
+    "test": {
+      "tiles": 1776,
+      "label_instances": 1456
+    },
+    "total": {
+      "tiles": 16800,
+      "label_instances": 14675
+    }
+  },
+  "reconstruction_matches_shipped": true
+}

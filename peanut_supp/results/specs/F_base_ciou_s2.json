@@ -1,0 +1,19 @@
+{
+  "run_id": "F_base_ciou_s2",
+  "arm": "F_base_ciou",
+  "group": "factorial",
+  "model": "ablation_configs/yolov12m_baseline.yaml",
+  "data": "/root/yolov12/data_Mixed.yaml",
+  "data_key": "mixed",
+  "loss": "ciou",
+  "assigner": "ciou",
+  "seed": 2,
+  "epochs": 300,
+  "device": "0",
+  "why": "control: 3-level head, standard CIoU",
+  "eval_protocols": [
+    "M_test",
+    "S_test",
+    "Mixed_test"
+  ]
+}

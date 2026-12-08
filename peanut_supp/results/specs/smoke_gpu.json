@@ -1,0 +1,18 @@
+{
+  "run_id": "smoke_gpu",
+  "arm": "smoke",
+  "group": "smoke",
+  "model": "ablation_configs/yolov12m_p2.yaml",
+  "data": "/root/peanut_supp/smoke_data.yaml",
+  "loss": "custom",
+  "assigner": "ciou",
+  "seed": 0,
+  "epochs": 3,
+  "batch": 8,
+  "imgsz": 320,
+  "workers": 4,
+  "device": "0",
+  "project": "/root/peanut_supp/runs_smoke",
+  "eval_protocols": ["S_test"],
+  "why": "GPU end-to-end smoke test: custom loss, 8 tiles, 3 epochs"
+}

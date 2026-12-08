@@ -1,0 +1,239 @@
+{
+  "run_id": "M_p2_ciou_s0",
+  "spec": {
+    "run_id": "M_p2_ciou_s0",
+    "arm": "M_p2_ciou",
+    "group": "monly",
+    "model": "ablation_configs/yolov12m_p2.yaml",
+    "data": "/root/yolov12/data_M.yaml",
+    "data_key": "M",
+    "loss": "ciou",
+    "assigner": "ciou",
+    "seed": 0,
+    "epochs": 300,
+    "device": "0",
+    "why": "M-only, P2 + CIoU (param-matched)",
+    "eval_protocols": [
+      "M_test",
+      "S_test",
+      "Mixed_test"
+    ]
+  },
+  "status": "ok",
+  "git_commit": "03bfd88748e5ac6e203a72aca043e1378a414dbb",
+  "ultralytics": "8.3.63",
+  "torch": "2.2.2+cu121",
+  "env": {
+    "DP_IOU_MODE": "ciou",
+    "DP_ASSIGNER_IOU": "ciou"
+  },
+  "started": "2026-12-06 17:10:11",
+  "protocol": {
+    "optimizer": "auto",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "momentum": 0.937,
+    "weight_decay": 0.0005,
+    "cos_lr": false,
+    "epochs": 300,
+    "batch": 16,
+    "imgsz": 640,
+    "patience": 50,
+    "pretrained": false
+  },
+  "model_params": 13482704,
+  "model_stride": [
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "model_gflops": 45.0,
+  "best_weights": "/root/peanut_supp/runs/M_p2_ciou_s0/weights/best.pt",
+  "epochs_completed": 300,
+  "train_seconds": 59097.9,
+  "train_box_loss_min": 0.4854,
+  "train_box_loss_final": 0.4854,
+  "train_box_loss_negative_epochs": 0,
+  "train_box_loss_pathology": false,
+  "val_mAP50_best_epoch": 0.77763,
+  "eval": {
+    "weights": "/root/peanut_supp/runs/M_p2_ciou_s0/weights/best.pt",
+    "protocols": {
+      "M_test": {
+        "note": "canopy tiles, 3 disease classes only",
+        "gt_instances": [
+          953,
+          398,
+          105,
+          0
+        ],
+        "gt_total": 1456,
+        "ap_class_index": [
+          0,
+          1,
+          2
+        ],
+        "per_class": {
+          "Leaf spot": {
+            "AP50": 0.857236924118579,
+            "AP50-95": 0.6688993490972929,
+            "P": 0.9501084368553924,
+            "R": 0.7393585255297798,
+            "gt": 953
+          },
+          "Leaf scorch": {
+            "AP50": 0.8797486459012942,
+            "AP50-95": 0.7300081725436258,
+            "P": 0.9939069941961,
+            "R": 0.7386934673366834,
+            "gt": 398
+          },
+          "Rust": {
+            "AP50": 0.9007591538760273,
+            "AP50-95": 0.8013377735586127,
+            "P": 0.9506198311843895,
+            "R": 0.8380952380952381,
+            "gt": 105
+          },
+          "Healthy": {
+            "AP50": null,
+            "AP50-95": null,
+            "P": null,
+            "R": null,
+            "gt": 0
+          }
+        },
+        "mAP50_4cls_naive": 0.8792482412986335,
+        "mAP50-95_4cls_naive": 0.7334150983998438,
+        "mAP50_disease3": 0.8792482412986335,
+        "mAP50-95_disease3": 0.7334150983998438,
+        "mAP50_present": 0.8792482412986335,
+        "mAP50-95_present": 0.7334150983998438,
+        "classes_present": [
+          "Leaf spot",
+          "Leaf scorch",
+          "Rust"
+        ]
+      },
+      "S_test": {
+        "note": "single leaf, includes Healthy",
+        "gt_instances": [
+          96,
+          149,
+          9,
+          13
+        ],
+        "gt_total": 267,
+        "ap_class_index": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "per_class": {
+          "Leaf spot": {
+            "AP50": 0.0,
+            "AP50-95": 0.0,
+            "P": 0.0,
+            "R": 0.0,
+            "gt": 96
+          },
+          "Leaf scorch": {
+            "AP50": 0.0,
+            "AP50-95": 0.0,
+            "P": 0.0,
+            "R": 0.0,
+            "gt": 149
+          },
+          "Rust": {
+            "AP50": 0.6111,
+            "AP50-95": 0.43966000000000005,
+            "P": 1.0,
+            "R": 0.2222222222222222,
+            "gt": 9
+          },
+          "Healthy": {
+            "AP50": 0.0,
+            "AP50-95": 0.0,
+            "P": 0.0,
+            "R": 0.0,
+            "gt": 13
+          }
+        },
+        "mAP50_4cls_naive": 0.152775,
+        "mAP50-95_4cls_naive": 0.10991500000000001,
+        "mAP50_disease3": 0.2037,
+        "mAP50-95_disease3": 0.14655333333333334,
+        "mAP50_present": 0.152775,
+        "mAP50-95_present": 0.10991500000000001,
+        "classes_present": [
+          "Leaf spot",
+          "Leaf scorch",
+          "Rust",
+          "Healthy"
+        ]
+      },
+      "Mixed_test": {
+        "note": "tiles + single leaf",
+        "gt_instances": [
+          1049,
+          547,
+          114,
+          13
+        ],
+        "gt_total": 1723,
+        "ap_class_index": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "per_class": {
+          "Leaf spot": {
+            "AP50": 0.7934967748634619,
+            "AP50-95": 0.6194039433373562,
+            "P": 0.9413743346810856,
+            "R": 0.673522272491581,
+            "gt": 1049
+          },
+          "Leaf scorch": {
+            "AP50": 0.7019112389561347,
+            "AP50-95": 0.5826999876419477,
+            "P": 0.9932504108093034,
+            "R": 0.5380531216338948,
+            "gt": 547
+          },
+          "Rust": {
+            "AP50": 0.8541129657590765,
+            "AP50-95": 0.7586076219368272,
+            "P": 0.9503354218841089,
+            "R": 0.7807017543859649,
+            "gt": 114
+          },
+          "Healthy": {
+            "AP50": 0.0,
+            "AP50-95": 0.0,
+            "P": 0.0,
+            "R": 0.0,
+            "gt": 13
+          }
+        },
+        "mAP50_4cls_naive": 0.5873802448946683,
+        "mAP50-95_4cls_naive": 0.4901778882290328,
+        "mAP50_disease3": 0.7831736598595578,
+        "mAP50-95_disease3": 0.6535705176387104,
+        "mAP50_present": 0.5873802448946683,
+        "mAP50-95_present": 0.4901778882290328,
+        "classes_present": [
+          "Leaf spot",
+          "Leaf scorch",
+          "Rust",
+          "Healthy"
+        ]
+      }
+    }
+  },
+  "finished": "2026-12-07 09:35:52",
+  "wall_seconds": 59141.1
+}

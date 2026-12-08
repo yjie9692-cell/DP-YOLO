@@ -1,0 +1,9 @@
+path: /root/peanut_supp/smoke
+train: images/train
+val: images/val
+test: images/val
+names:
+  0: Leaf spot
+  1: Leaf scorch
+  2: Rust
+  3: Healthy

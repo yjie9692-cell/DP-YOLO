@@ -1,0 +1,56 @@
+[
+  {
+    "config": "yolov8m.pt",
+    "params_M": 25.903,
+    "gflops": 79.3,
+    "note": "reference / pretrained"
+  },
+  {
+    "config": "yolo11m.pt",
+    "params_M": 20.115,
+    "gflops": 68.5,
+    "note": "reference / pretrained"
+  },
+  {
+    "config": "yolov12m.pt (official baseline)",
+    "params_M": 20.201,
+    "gflops": 68.1,
+    "note": "reference / pretrained"
+  },
+  {
+    "config": "DP-YOLO (P2 head)",
+    "params_M": 13.483,
+    "gflops": 45.0,
+    "note": "proposed"
+  },
+  {
+    "config": "baseline 3-level (shipped m scale)",
+    "params_M": 13.2,
+    "gflops": 32.5,
+    "note": "same trunk, no P2 head"
+  },
+  {
+    "config": "sweep d=0.34 w=0.75",
+    "params_M": 13.2,
+    "gflops": null,
+    "note": "|delta|=0.280 M vs target 13.48 M"
+  },
+  {
+    "config": "sweep d=0.5 w=0.75",
+    "params_M": 13.2,
+    "gflops": null,
+    "note": "|delta|=0.280 M vs target 13.48 M"
+  },
+  {
+    "config": "sweep d=0.67 w=0.75",
+    "params_M": 13.2,
+    "gflops": null,
+    "note": "|delta|=0.280 M vs target 13.48 M"
+  },
+  {
+    "config": "sweep d=0.75 w=0.65",
+    "params_M": 13.114,
+    "gflops": null,
+    "note": "|delta|=0.366 M vs target 13.48 M"
+  }
+]

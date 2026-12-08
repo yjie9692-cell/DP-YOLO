@@ -1,0 +1,11 @@
+path: /root/autodl-tmp/Peanut_YOLO_Ready/mixed_domain
+train: images/train
+val: images/val
+test: images/test
+
+# 类别名称 (与您的 XML 对应)
+names:
+  0: Leaf spot
+  1: Leaf scorch
+  2: Rust
+  3: Healthy

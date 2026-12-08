@@ -1,0 +1,6 @@
+Model,Source,Levels,Params_M,GFLOPs,Size_MB,Precision,Batch,Raw_ms_mean,Raw_ms_sd,Raw_FPS,E2E_ms_mean,E2E_FPS
+YOLOv8m,/root/yolov12/yolov8m.pt,3,25.886,78.94,49.72,FP32,1,8.417,2.944,118.8,14.134,70.7
+YOLO11m,/root/yolov12/yolo11m.pt,3,20.092,67.99,38.8,FP32,1,10.486,2.186,95.4,19.354,51.7
+YOLOv12m,/root/yolov12/yolov12m.pt,3,20.167,67.45,39.01,FP32,1,11.799,1.887,84.8,19.842,50.4
+Three-level reference,/root/peanut_supp/runs/F_base_ciou_s0/weights/best.pt,3,13.183,32.18,25.56,FP32,1,9.343,2.15,107.0,18.006,55.5
+DP-YOLO,/root/peanut_supp/runs/F_p2_custom_s0/weights/best.pt,4,13.465,44.49,26.32,FP32,1,10.845,1.811,92.2,18.715,53.4

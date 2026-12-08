@@ -1,0 +1,75 @@
+=== [Check GPU Idle] 2026-12-09 01:22:39 ===
+name, memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 4090, 0 MiB, 24081 MiB, 0 %
+
+=== [Exp 1] 2026-12-09 01:22:39 Real M_test tile timing (FP32 & FP16, conf=0.25 & 0.001) ===
+/root/miniconda3/envs/yolov12/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Environment: Ultralytics 8.3.63 | PyTorch 2.2.2+cu121 | CUDA 12.1 | GPU: NVIDIA GeForce RTX 4090
+Loaded 200 real M_test tiles into RAM from /root/autodl-tmp/Peanut_YOLO_Ready/M_domain/images/test
+
+=== Benchmarking FP32 on 200 real M_test tiles (conf=0.25 & 0.001) ===
+YOLO11m summary (fused): 303 layers, 20,033,116 parameters, 0 gradients, 67.7 GFLOPs
+  YOLO11m (trained)      | FP32 | conf=0.25  | Fwd=7.537±0.316ms (132.7 FPS) | Tile=9.994±0.524ms (100.1 FPS) | dets=0.2
+  YOLO11m (trained)      | FP32 | conf=0.001 | Fwd=7.537±0.316ms (132.7 FPS) | Tile=9.967±0.860ms (100.3 FPS) | dets=1.9
+official_YOLOv12m summary (fused): 378 layers, 20,107,996 parameters, 0 gradients, 67.1 GFLOPs
+  YOLOv12m (trained)     | FP32 | conf=0.25  | Fwd=9.906±0.472ms (101.0 FPS) | Tile=12.087±0.559ms (82.7 FPS) | dets=0.3
+  YOLOv12m (trained)     | FP32 | conf=0.001 | Fwd=9.906±0.472ms (101.0 FPS) | Tile=12.045±0.683ms (83.0 FPS) | dets=2.9
+YOLOv12m_baseline summary (fused): 280 layers, 13,182,892 parameters, 0 gradients, 32.2 GFLOPs
+  DP-YOLO (CIoU)         | FP32 | conf=0.25  | Fwd=6.844±0.273ms (146.1 FPS) | Tile=8.978±0.597ms (111.4 FPS) | dets=0.3
+  DP-YOLO (CIoU)         | FP32 | conf=0.001 | Fwd=6.844±0.273ms (146.1 FPS) | Tile=9.762±1.769ms (102.4 FPS) | dets=1.8
+YOLOv12m_p2 summary (fused): 351 layers, 13,465,104 parameters, 0 gradients, 44.5 GFLOPs
+  DP-YOLO + P2 (custom)  | FP32 | conf=0.25  | Fwd=8.718±0.543ms (114.7 FPS) | Tile=11.485±1.904ms (87.1 FPS) | dets=0.3
+  DP-YOLO + P2 (custom)  | FP32 | conf=0.001 | Fwd=8.718±0.543ms (114.7 FPS) | Tile=10.966±0.628ms (91.2 FPS) | dets=1.7
+=== Benchmarking FP16 on 200 real M_test tiles (conf=0.25 & 0.001) ===
+YOLO11m summary (fused): 303 layers, 20,033,116 parameters, 0 gradients, 67.7 GFLOPs
+  YOLO11m (trained)      | FP16 | conf=0.25  | Fwd=8.169±0.244ms (122.4 FPS) | Tile=11.007±0.658ms (90.9 FPS) | dets=0.2
+  YOLO11m (trained)      | FP16 | conf=0.001 | Fwd=8.169±0.244ms (122.4 FPS) | Tile=10.980±1.832ms (91.1 FPS) | dets=1.9
+official_YOLOv12m summary (fused): 378 layers, 20,107,996 parameters, 0 gradients, 67.1 GFLOPs
+  YOLOv12m (trained)     | FP16 | conf=0.25  | Fwd=10.900±1.671ms (91.7 FPS) | Tile=12.354±0.545ms (80.9 FPS) | dets=0.3
+  YOLOv12m (trained)     | FP16 | conf=0.001 | Fwd=10.900±1.671ms (91.7 FPS) | Tile=12.410±0.566ms (80.6 FPS) | dets=2.8
+YOLOv12m_baseline summary (fused): 280 layers, 13,182,892 parameters, 0 gradients, 32.2 GFLOPs
+  DP-YOLO (CIoU)         | FP16 | conf=0.25  | Fwd=7.547±0.259ms (132.5 FPS) | Tile=9.999±0.529ms (100.0 FPS) | dets=0.3
+  DP-YOLO (CIoU)         | FP16 | conf=0.001 | Fwd=7.547±0.259ms (132.5 FPS) | Tile=9.794±0.586ms (102.1 FPS) | dets=1.8
+YOLOv12m_p2 summary (fused): 351 layers, 13,465,104 parameters, 0 gradients, 44.5 GFLOPs
+  DP-YOLO + P2 (custom)  | FP16 | conf=0.25  | Fwd=9.997±0.586ms (100.0 FPS) | Tile=11.894±0.682ms (84.1 FPS) | dets=0.3
+  DP-YOLO + P2 (custom)  | FP16 | conf=0.001 | Fwd=9.997±0.586ms (100.0 FPS) | Tile=11.823±0.453ms (84.6 FPS) | dets=1.7
+
+=== Measuring true end-to-end whole-photograph latency on 10 real photos (/root/peanut_supp/r1/src_test/images) ===
+  YOLO11m (trained)      | stride=819 | conf=0.25  | 285.8±4.7 ms/photo (3.50 photos/s)
+  YOLO11m (trained)      | stride=819 | conf=0.001 | 293.2±5.3 ms/photo (3.41 photos/s)
+  YOLO11m (trained)      | stride=922 | conf=0.25  | 252.9±24.5 ms/photo (3.95 photos/s)
+  YOLO11m (trained)      | stride=922 | conf=0.001 | 247.3±6.3 ms/photo (4.04 photos/s)
+  YOLOv12m (trained)     | stride=819 | conf=0.25  | 350.1±13.6 ms/photo (2.86 photos/s)
+  YOLOv12m (trained)     | stride=819 | conf=0.001 | 347.1±4.7 ms/photo (2.88 photos/s)
+  YOLOv12m (trained)     | stride=922 | conf=0.25  | 282.4±4.0 ms/photo (3.54 photos/s)
+  YOLOv12m (trained)     | stride=922 | conf=0.001 | 292.0±6.7 ms/photo (3.42 photos/s)
+  DP-YOLO (CIoU)         | stride=819 | conf=0.25  | 272.9±8.6 ms/photo (3.66 photos/s)
+  DP-YOLO (CIoU)         | stride=819 | conf=0.001 | 267.5±5.4 ms/photo (3.74 photos/s)
+  DP-YOLO (CIoU)         | stride=922 | conf=0.25  | 225.0±8.2 ms/photo (4.45 photos/s)
+  DP-YOLO (CIoU)         | stride=922 | conf=0.001 | 224.8±7.0 ms/photo (4.45 photos/s)
+  DP-YOLO + P2 (custom)  | stride=819 | conf=0.25  | 314.0±11.8 ms/photo (3.18 photos/s)
+  DP-YOLO + P2 (custom)  | stride=819 | conf=0.001 | 307.2±5.2 ms/photo (3.26 photos/s)
+  DP-YOLO + P2 (custom)  | stride=922 | conf=0.25  | 259.9±8.5 ms/photo (3.85 photos/s)
+  DP-YOLO + P2 (custom)  | stride=922 | conf=0.001 | 265.1±9.5 ms/photo (3.77 photos/s)
+
+Saved: /root/peanut_supp/r1/plant_prot_verify/results/real_tile_bench.csv
+Saved: /root/peanut_supp/r1/plant_prot_verify/results/real_tile_bench.md
+
+=== [Exp 2] 2026-12-09 01:25:15 M_val (66 source photos) whole-image stride comparison (819 vs. 922 px) ===
+/root/miniconda3/envs/yolov12/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Recovered 66 unique M_val source stems from /root/autodl-tmp/Peanut_YOLO_Ready/M_domain/labels/val
+Verified 0 overlap with 74 src_test photographs.
+Found source photos: 66/66 | XMLs: 66/66 | source txts: 0/66
+Prepared src_val: 66 images, class counts = {0: 476}, total = 476, skipped = {'Scorch_Spot': 104, 'Rust_Disease': 14}
+Traceback (most recent call last):
+  File "/root/peanut_supp/r1/plant_prot_verify/eval_mval_stride.py", line 314, in <module>
+    main()
+  File "/root/peanut_supp/r1/plant_prot_verify/eval_mval_stride.py", line 261, in main
+    img_dir, lbl_dir, cls_counts = prepare_src_val(args.m_val_labels, args.src_test_images, args.src_val_dir, search_roots)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/peanut_supp/r1/plant_prot_verify/eval_mval_stride.py", line 181, in prepare_src_val
+    assert total_cnt[0] > 0 and total_cnt[1] > 0 and total_cnt[2] > 0, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unexpected zero class count in M_val: {0: 476} (skipped={'Scorch_Spot': 104, 'Rust_Disease': 14})

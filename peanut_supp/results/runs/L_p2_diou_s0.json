@@ -1,0 +1,239 @@
+{
+  "run_id": "L_p2_diou_s0",
+  "spec": {
+    "run_id": "L_p2_diou_s0",
+    "arm": "L_p2_diou",
+    "group": "loss",
+    "model": "ablation_configs/yolov12m_p2.yaml",
+    "data": "/root/yolov12/data_Mixed.yaml",
+    "data_key": "mixed",
+    "loss": "diou",
+    "assigner": "ciou",
+    "seed": 0,
+    "epochs": 300,
+    "device": "0",
+    "why": "DIoU",
+    "eval_protocols": [
+      "M_test",
+      "S_test",
+      "Mixed_test"
+    ]
+  },
+  "status": "ok",
+  "git_commit": "03bfd88748e5ac6e203a72aca043e1378a414dbb",
+  "ultralytics": "8.3.63",
+  "torch": "2.2.2+cu121",
+  "env": {
+    "DP_IOU_MODE": "diou",
+    "DP_ASSIGNER_IOU": "ciou"
+  },
+  "started": "2026-12-05 08:23:42",
+  "protocol": {
+    "optimizer": "auto",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "momentum": 0.937,
+    "weight_decay": 0.0005,
+    "cos_lr": false,
+    "epochs": 300,
+    "batch": 16,
+    "imgsz": 640,
+    "patience": 50,
+    "pretrained": false
+  },
+  "model_params": 13482704,
+  "model_stride": [
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "model_gflops": 45.0,
+  "best_weights": "/root/peanut_supp/runs/L_p2_diou_s0/weights/best.pt",
+  "epochs_completed": 300,
+  "train_seconds": 59676.4,
+  "train_box_loss_min": 0.50952,
+  "train_box_loss_final": 0.51713,
+  "train_box_loss_negative_epochs": 0,
+  "train_box_loss_pathology": false,
+  "val_mAP50_best_epoch": 0.81122,
+  "eval": {
+    "weights": "/root/peanut_supp/runs/L_p2_diou_s0/weights/best.pt",
+    "protocols": {
+      "M_test": {
+        "note": "canopy tiles, 3 disease classes only",
+        "gt_instances": [
+          953,
+          398,
+          105,
+          0
+        ],
+        "gt_total": 1456,
+        "ap_class_index": [
+          0,
+          1,
+          2
+        ],
+        "per_class": {
+          "Leaf spot": {
+            "AP50": 0.8614568800243587,
+            "AP50-95": 0.6740186319526341,
+            "P": 0.9467261153956388,
+            "R": 0.7645416197686274,
+            "gt": 953
+          },
+          "Leaf scorch": {
+            "AP50": 0.8810046403858269,
+            "AP50-95": 0.7379860592203654,
+            "P": 0.9824271065713249,
+            "R": 0.7613065326633166,
+            "gt": 398
+          },
+          "Rust": {
+            "AP50": 0.8792294803591496,
+            "AP50-95": 0.7642502185693647,
+            "P": 0.9509988395052584,
+            "R": 0.819047619047619,
+            "gt": 105
+          },
+          "Healthy": {
+            "AP50": null,
+            "AP50-95": null,
+            "P": null,
+            "R": null,
+            "gt": 0
+          }
+        },
+        "mAP50_4cls_naive": 0.873897000256445,
+        "mAP50-95_4cls_naive": 0.7254183032474547,
+        "mAP50_disease3": 0.873897000256445,
+        "mAP50-95_disease3": 0.7254183032474547,
+        "mAP50_present": 0.873897000256445,
+        "mAP50-95_present": 0.7254183032474547,
+        "classes_present": [
+          "Leaf spot",
+          "Leaf scorch",
+          "Rust"
+        ]
+      },
+      "S_test": {
+        "note": "single leaf, includes Healthy",
+        "gt_instances": [
+          96,
+          149,
+          9,
+          13
+        ],
+        "gt_total": 267,
+        "ap_class_index": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "per_class": {
+          "Leaf spot": {
+            "AP50": 0.18645060039359557,
+            "AP50-95": 0.06047396160164677,
+            "P": 0.4656051567000837,
+            "R": 0.1361606855836583,
+            "gt": 96
+          },
+          "Leaf scorch": {
+            "AP50": 0.6618515796591917,
+            "AP50-95": 0.27251206418153984,
+            "P": 0.7540498098621049,
+            "R": 0.5436241610738255,
+            "gt": 149
+          },
+          "Rust": {
+            "AP50": 0.9627777777777777,
+            "AP50-95": 0.7190084573412698,
+            "P": 0.6792421104427115,
+            "R": 1.0,
+            "gt": 9
+          },
+          "Healthy": {
+            "AP50": 0.9900000000000002,
+            "AP50-95": 0.7253904607843137,
+            "P": 0.9299661327316882,
+            "R": 0.9230769230769231,
+            "gt": 13
+          }
+        },
+        "mAP50_4cls_naive": 0.7002699894576413,
+        "mAP50-95_4cls_naive": 0.4443462359771926,
+        "mAP50_disease3": 0.603693319276855,
+        "mAP50-95_disease3": 0.35066482770815216,
+        "mAP50_present": 0.7002699894576413,
+        "mAP50-95_present": 0.4443462359771926,
+        "classes_present": [
+          "Leaf spot",
+          "Leaf scorch",
+          "Rust",
+          "Healthy"
+        ]
+      },
+      "Mixed_test": {
+        "note": "tiles + single leaf",
+        "gt_instances": [
+          1049,
+          547,
+          114,
+          13
+        ],
+        "gt_total": 1723,
+        "ap_class_index": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "per_class": {
+          "Leaf spot": {
+            "AP50": 0.8078344343689583,
+            "AP50-95": 0.6238887587626063,
+            "P": 0.9321670774031261,
+            "R": 0.7074105834387604,
+            "gt": 1049
+          },
+          "Leaf scorch": {
+            "AP50": 0.8275312303922211,
+            "AP50-95": 0.6204882746383915,
+            "P": 0.926599244515958,
+            "R": 0.6946983546617916,
+            "gt": 547
+          },
+          "Rust": {
+            "AP50": 0.8817863087231836,
+            "AP50-95": 0.7518978885818686,
+            "P": 0.9248210574028297,
+            "R": 0.8333333333333334,
+            "gt": 114
+          },
+          "Healthy": {
+            "AP50": 0.9900000000000002,
+            "AP50-95": 0.7218247982456141,
+            "P": 0.9466403780208953,
+            "R": 0.9230769230769231,
+            "gt": 13
+          }
+        },
+        "mAP50_4cls_naive": 0.8767879933710908,
+        "mAP50-95_4cls_naive": 0.6795249300571201,
+        "mAP50_disease3": 0.839050657828121,
+        "mAP50-95_disease3": 0.6654249739942888,
+        "mAP50_present": 0.8767879933710908,
+        "mAP50-95_present": 0.6795249300571201,
+        "classes_present": [
+          "Leaf spot",
+          "Leaf scorch",
+          "Rust",
+          "Healthy"
+        ]
+      }
+    }
+  },
+  "finished": "2026-12-06 00:59:00",
+  "wall_seconds": 59718.2
+}

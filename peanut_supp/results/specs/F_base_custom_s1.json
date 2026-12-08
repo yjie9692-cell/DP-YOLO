@@ -1,0 +1,19 @@
+{
+  "run_id": "F_base_custom_s1",
+  "arm": "F_base_custom",
+  "group": "factorial",
+  "model": "ablation_configs/yolov12m_baseline.yaml",
+  "data": "/root/yolov12/data_Mixed.yaml",
+  "data_key": "mixed",
+  "loss": "custom",
+  "assigner": "ciou",
+  "seed": 1,
+  "epochs": 300,
+  "device": "0",
+  "why": "regression term alone, without the P2 branch",
+  "eval_protocols": [
+    "M_test",
+    "S_test",
+    "Mixed_test"
+  ]
+}

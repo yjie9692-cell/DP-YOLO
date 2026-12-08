@@ -1,0 +1,19 @@
+{
+  "run_id": "B_v12m_ciou_s0",
+  "arm": "B_v12m_ciou",
+  "group": "official_baseline",
+  "model": "/root/peanut_supp/r1/scheme_a/official_yolov12m.yaml",
+  "data": "/root/yolov12/data_Mixed.yaml",
+  "data_key": "mixed",
+  "loss": "ciou",
+  "assigner": "ciou",
+  "seed": 0,
+  "epochs": 300,
+  "device": "0",
+  "why": "Official YOLOv12m baseline extracted from yolov12m.pt (3-level, CIoU, scratch, 300 ep)",
+  "eval_protocols": [
+    "M_test",
+    "S_test",
+    "Mixed_test"
+  ]
+}

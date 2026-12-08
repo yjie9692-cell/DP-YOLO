@@ -1,0 +1,19 @@
+{
+  "run_id": "B_v11m_ciou_s0",
+  "arm": "B_v11m_ciou",
+  "group": "official_baseline",
+  "model": "yolo11m.yaml",
+  "data": "/root/yolov12/data_Mixed.yaml",
+  "data_key": "mixed",
+  "loss": "ciou",
+  "assigner": "ciou",
+  "seed": 0,
+  "epochs": 300,
+  "device": "0",
+  "why": "Official YOLO11m baseline (3-level, CIoU, scratch, 300 ep)",
+  "eval_protocols": [
+    "M_test",
+    "S_test",
+    "Mixed_test"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "base_weights": "/root/peanut_supp/runs/F_base_ciou_s0/weights/best.pt",
+  "p2_weights": "/root/peanut_supp/runs/F_p2_custom_s0/weights/best.pt",
+  "hook": "Detect pre-hook, stride-8 (80x80) feature map",
+  "method": "Pure-PyTorch SVD EigenCAM (first principal component, ReLU, min-max normalized)",
+  "samples": [
+    {
+      "row": "Leaf spot",
+      "image": "M_004_field_nanning_20250412_01_0_0.jpg",
+      "n_gt": 1,
+      "gt_classes": [
+        "Leaf spot"
+      ],
+      "base_feat_shape": [
+        1,
+        192,
+        80,
+        80
+      ],
+      "p2_feat_shape": [
+        1,
+        192,
+        80,
+        80
+      ],
+      "base_n_preds": 1,
+      "p2_n_preds": 1
+    },
+    {
+      "row": "Leaf scorch",
+      "image": "M_004_field_nanning_20250412_01_1638_1638.jpg",
+      "n_gt": 4,
+      "gt_classes": [
+        "Leaf spot",
+        "Leaf spot",
+        "Leaf spot",
+        "Leaf scorch"
+      ],
+      "base_feat_shape": [
+        1,
+        192,
+        80,
+        80
+      ],
+      "p2_feat_shape": [
+        1,
+        192,
+        80,
+        80
+      ],
+      "base_n_preds": 4,
+      "p2_n_preds": 4
+    },
+    {
+      "row": "Failure case (missed target)",
+      "image": "M_004_field_nanning_20250412_01_1638_819.jpg",
+      "n_gt": 1,
+      "gt_classes": [
+        "Leaf spot"
+      ],
+      "base_feat_shape": [
+        1,
+        192,
+        80,
+        80
+      ],
+      "p2_feat_shape": [
+        1,
+        192,
+        80,
+        80
+      ],
+      "base_n_preds": 0,
+      "p2_n_preds": 0
+    }
+  ]
+}

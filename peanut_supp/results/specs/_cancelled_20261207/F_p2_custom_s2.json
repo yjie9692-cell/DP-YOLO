@@ -1,0 +1,19 @@
+{
+  "run_id": "F_p2_custom_s2",
+  "arm": "F_p2_custom",
+  "group": "factorial",
+  "model": "ablation_configs/yolov12m_p2.yaml",
+  "data": "/root/yolov12/data_Mixed.yaml",
+  "data_key": "mixed",
+  "loss": "custom",
+  "assigner": "ciou",
+  "seed": 2,
+  "epochs": 300,
+  "device": "0",
+  "why": "DP-YOLO: P2 + custom term",
+  "eval_protocols": [
+    "M_test",
+    "S_test",
+    "Mixed_test"
+  ]
+}

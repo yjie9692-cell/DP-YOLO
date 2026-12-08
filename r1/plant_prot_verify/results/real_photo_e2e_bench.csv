@@ -1,0 +1,17 @@
+Model,stride,conf,n_photos,tiles_per_photo,e2e_photo_ms_mean,e2e_photo_ms_sd,e2e_photo_FPS
+YOLO11m (trained),819,0.25,10,24,285.8,4.7,3.5
+YOLO11m (trained),819,0.001,10,24,293.2,5.3,3.41
+YOLO11m (trained),922,0.25,10,20,252.9,24.5,3.95
+YOLO11m (trained),922,0.001,10,20,247.3,6.3,4.04
+YOLOv12m (trained),819,0.25,10,24,350.1,13.6,2.86
+YOLOv12m (trained),819,0.001,10,24,347.1,4.7,2.88
+YOLOv12m (trained),922,0.25,10,20,282.4,4.0,3.54
+YOLOv12m (trained),922,0.001,10,20,292.0,6.7,3.42
+DP-YOLO (CIoU),819,0.25,10,24,272.9,8.6,3.66
+DP-YOLO (CIoU),819,0.001,10,24,267.5,5.4,3.74
+DP-YOLO (CIoU),922,0.25,10,20,225.0,8.2,4.45
+DP-YOLO (CIoU),922,0.001,10,20,224.8,7.0,4.45
+DP-YOLO + P2 (custom),819,0.25,10,24,314.0,11.8,3.18
+DP-YOLO + P2 (custom),819,0.001,10,24,307.2,5.2,3.26
+DP-YOLO + P2 (custom),922,0.25,10,20,259.9,8.5,3.85
+DP-YOLO + P2 (custom),922,0.001,10,20,265.1,9.5,3.77

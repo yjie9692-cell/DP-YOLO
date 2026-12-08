@@ -1,0 +1,10 @@
+path: /root/autodl-tmp/Peanut_YOLO_Ready/M_domain
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: Leaf spot
+  1: Leaf scorch
+  2: Rust
+  3: Healthy

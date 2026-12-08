@@ -1,0 +1,118 @@
+{
+  "base_weights": "/root/peanut_supp/runs/F_base_ciou_s0/weights/best.pt",
+  "p2_weights": "/root/peanut_supp/runs/F_p2_custom_s0/weights/best.pt",
+  "strides": [
+    16
+  ],
+  "border_crop": 2,
+  "method": "Interior-SVD EigenCAM with energy-aligned sign orientation & border-artifact suppression",
+  "samples": [
+    {
+      "row": "Leaf spot",
+      "image": "M_004_field_nanning_20250412_01_0_0.jpg",
+      "n_gt": 1,
+      "gt_classes": [
+        "Leaf spot"
+      ],
+      "base_feat_shapes": [
+        [
+          1,
+          384,
+          40,
+          40
+        ]
+      ],
+      "p2_feat_shapes": [
+        [
+          1,
+          384,
+          40,
+          40
+        ]
+      ],
+      "base_n_preds": 1,
+      "p2_n_preds": 1
+    },
+    {
+      "row": "Leaf scorch",
+      "image": "M_004_field_nanning_20250412_01_1638_1638.jpg",
+      "n_gt": 4,
+      "gt_classes": [
+        "Leaf spot",
+        "Leaf spot",
+        "Leaf spot",
+        "Leaf scorch"
+      ],
+      "base_feat_shapes": [
+        [
+          1,
+          384,
+          40,
+          40
+        ]
+      ],
+      "p2_feat_shapes": [
+        [
+          1,
+          384,
+          40,
+          40
+        ]
+      ],
+      "base_n_preds": 4,
+      "p2_n_preds": 4
+    },
+    {
+      "row": "Rust",
+      "image": "M_181_field_nanning_20250412_01_2457_1638.jpg",
+      "n_gt": 1,
+      "gt_classes": [
+        "Rust"
+      ],
+      "base_feat_shapes": [
+        [
+          1,
+          384,
+          40,
+          40
+        ]
+      ],
+      "p2_feat_shapes": [
+        [
+          1,
+          384,
+          40,
+          40
+        ]
+      ],
+      "base_n_preds": 1,
+      "p2_n_preds": 1
+    },
+    {
+      "row": "Failure case (missed target)",
+      "image": "M_004_field_nanning_20250412_01_1638_819.jpg",
+      "n_gt": 1,
+      "gt_classes": [
+        "Leaf spot"
+      ],
+      "base_feat_shapes": [
+        [
+          1,
+          384,
+          40,
+          40
+        ]
+      ],
+      "p2_feat_shapes": [
+        [
+          1,
+          384,
+          40,
+          40
+        ]
+      ],
+      "base_n_preds": 0,
+      "p2_n_preds": 0
+    }
+  ]
+}

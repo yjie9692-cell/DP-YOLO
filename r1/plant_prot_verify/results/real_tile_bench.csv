@@ -1,0 +1,17 @@
+Model,Weight,Levels,Params_M,GFLOPs,Size_MB,Precision,Conf,NMS_IoU,N_real_tiles,Fwd_ms_mean,Fwd_ms_sd,Fwd_FPS,Tile_ms_mean,Tile_ms_sd,Tile_FPS,Avg_dets_per_tile,Photo_FPS_24tiles,Photo_FPS_20tiles
+YOLO11m (trained),/root/peanut_supp/runs/B_v11m_ciou_s0/weights/best.pt,3,20.033,67.66,38.68,FP32,0.25,0.7,200,7.537,0.316,132.7,9.994,0.524,100.1,0.24,4.17,5.0
+YOLO11m (trained),/root/peanut_supp/runs/B_v11m_ciou_s0/weights/best.pt,3,20.033,67.66,38.68,FP32,0.001,0.7,200,7.537,0.316,132.7,9.967,0.86,100.3,1.88,4.18,5.02
+YOLOv12m (trained),/root/peanut_supp/runs/B_v12m_ciou_s0/weights/best.pt,3,20.108,67.13,38.92,FP32,0.25,0.7,200,9.906,0.472,101.0,12.087,0.559,82.7,0.28,3.45,4.14
+YOLOv12m (trained),/root/peanut_supp/runs/B_v12m_ciou_s0/weights/best.pt,3,20.108,67.13,38.92,FP32,0.001,0.7,200,9.906,0.472,101.0,12.045,0.683,83.0,2.85,3.46,4.15
+DP-YOLO (CIoU),/root/peanut_supp/runs/F_base_ciou_s0/weights/best.pt,3,13.183,32.18,25.56,FP32,0.25,0.7,200,6.844,0.273,146.1,8.978,0.597,111.4,0.29,4.64,5.57
+DP-YOLO (CIoU),/root/peanut_supp/runs/F_base_ciou_s0/weights/best.pt,3,13.183,32.18,25.56,FP32,0.001,0.7,200,6.844,0.273,146.1,9.762,1.769,102.4,1.82,4.27,5.12
+DP-YOLO + P2 (custom),/root/peanut_supp/runs/F_p2_custom_s0/weights/best.pt,4,13.465,44.49,26.32,FP32,0.25,0.7,200,8.718,0.543,114.7,11.485,1.904,87.1,0.27,3.63,4.35
+DP-YOLO + P2 (custom),/root/peanut_supp/runs/F_p2_custom_s0/weights/best.pt,4,13.465,44.49,26.32,FP32,0.001,0.7,200,8.718,0.543,114.7,10.966,0.628,91.2,1.74,3.8,4.56
+YOLO11m (trained),/root/peanut_supp/runs/B_v11m_ciou_s0/weights/best.pt,3,20.033,67.66,38.68,FP16,0.25,0.7,200,8.169,0.244,122.4,11.007,0.658,90.9,0.24,3.79,4.54
+YOLO11m (trained),/root/peanut_supp/runs/B_v11m_ciou_s0/weights/best.pt,3,20.033,67.66,38.68,FP16,0.001,0.7,200,8.169,0.244,122.4,10.98,1.832,91.1,1.87,3.79,4.55
+YOLOv12m (trained),/root/peanut_supp/runs/B_v12m_ciou_s0/weights/best.pt,3,20.108,67.13,38.92,FP16,0.25,0.7,200,10.9,1.671,91.7,12.354,0.545,80.9,0.28,3.37,4.05
+YOLOv12m (trained),/root/peanut_supp/runs/B_v12m_ciou_s0/weights/best.pt,3,20.108,67.13,38.92,FP16,0.001,0.7,200,10.9,1.671,91.7,12.41,0.566,80.6,2.82,3.36,4.03
+DP-YOLO (CIoU),/root/peanut_supp/runs/F_base_ciou_s0/weights/best.pt,3,13.183,32.18,25.56,FP16,0.25,0.7,200,7.547,0.259,132.5,9.999,0.529,100.0,0.29,4.17,5.0
+DP-YOLO (CIoU),/root/peanut_supp/runs/F_base_ciou_s0/weights/best.pt,3,13.183,32.18,25.56,FP16,0.001,0.7,200,7.547,0.259,132.5,9.794,0.586,102.1,1.83,4.25,5.11
+DP-YOLO + P2 (custom),/root/peanut_supp/runs/F_p2_custom_s0/weights/best.pt,4,13.465,44.49,26.32,FP16,0.25,0.7,200,9.997,0.586,100.0,11.894,0.682,84.1,0.27,3.5,4.2
+DP-YOLO + P2 (custom),/root/peanut_supp/runs/F_p2_custom_s0/weights/best.pt,4,13.465,44.49,26.32,FP16,0.001,0.7,200,9.997,0.586,100.0,11.823,0.453,84.6,1.71,3.52,4.23

@@ -1,0 +1,19 @@
+{
+  "run_id": "L_p2_wiou3_s0",
+  "arm": "L_p2_wiou3",
+  "group": "loss",
+  "model": "ablation_configs/yolov12m_p2.yaml",
+  "data": "/root/yolov12/data_Mixed.yaml",
+  "data_key": "mixed",
+  "loss": "wiou_v3",
+  "assigner": "ciou",
+  "seed": 0,
+  "epochs": 300,
+  "device": "0",
+  "why": "official WIoU v3 (with the moving-average focusing term)",
+  "eval_protocols": [
+    "M_test",
+    "S_test",
+    "Mixed_test"
+  ]
+}
